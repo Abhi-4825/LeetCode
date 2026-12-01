@@ -1,16 +1,15 @@
 class Solution {
     public int climbStairs(int n) {
-        if(n<2) return 1;
-       int prev1=1;
-       int prev2=1;
-       int curr=prev1+prev2;
-       for(int i=2;i<n;i++){
-        
-          prev1=prev2;
-          prev2=curr;
-          curr=prev1+prev2;
-       }
-       return curr;
-
+        int[] dp=new int[n+1];
+        Arrays.fill(dp,-1);
+      return  rec(n,dp);
     }
+    private int rec(int n,int[] dp){
+        if(n<=2) return n;
+        if(dp[n]!=-1) return dp[n];
+        int ways= rec(n-1,dp) + rec(n-2,dp);
+        dp[n]=ways;
+        return ways;
+    }
+
 }
