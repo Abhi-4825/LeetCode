@@ -1,39 +1,23 @@
 class Solution {
     public boolean canPartition(int[] nums) {
+        int n=nums.length;
+        int sum=0;
+        for(int num:nums)sum+=num;
+        if(sum%2!=0) return false; 
 
-        int sum = 0;
-
-        for (int num : nums) {
-            sum += num;
-        }
-
-        if (sum % 2 != 0) {
-            return false;
-        }
-
-        int target = sum / 2;
-        int n = nums.length;
-
-        boolean[][] dp = new boolean[n + 1][target + 1];
-
-        dp[0][0] = true;
-
-        for (int i = 1; i <= n; i++) {
-
-            for (int j = 0; j <= target; j++) {
-
-                // Don't take nums[i-1]
-                dp[i][j] = dp[i - 1][j];
-
-                // Take nums[i-1]
-                if (j >= nums[i - 1]) {
-                    dp[i][j] =
-                        dp[i][j] ||
-                        dp[i - 1][j - nums[i - 1]];
-                }
-            }
-        }
-
-        return dp[n][target];
+        Boolean[][] dp=new Boolean[n][sum/2 +1];
+        return partition(nums,n-1,sum/2,dp);
     }
+
+    private boolean partition(int[] nums , int index,int target, Boolean [][] dp){
+        if(index<0) return false;
+        if(target==0) return true ;
+        if(index==0) return nums[index]==target;
+        if(dp[index][target]!=null) return dp[index][target];
+        boolean notTake=partition(nums,index-1,target,dp);
+        boolean take=false;
+        if(target>nums[index]) take=partition(nums,index-1,target-nums[index],dp);
+        return dp[index][target]=notTake | take;
+    }
+    
 }
